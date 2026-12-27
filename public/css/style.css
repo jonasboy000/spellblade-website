@@ -187,3 +187,22 @@ button:focus-visible,
     margin-top: 1rem;
   }
 }
+
+.lock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+}
+.lock input {
+  background: #000;
+  border: 1px solid var(--gold-dark);
+  border-radius: 6px;
+  padding: 0.6rem 0.8rem;
+  color: var(--text);
+  font: inherit;
+}
+.lock .btn {
+  margin-top: 0;
+}

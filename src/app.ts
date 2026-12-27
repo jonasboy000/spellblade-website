@@ -1,5 +1,6 @@
 import express, { NextFunction, Request, Response } from "express";
 import path from "path";
+import { dev } from "./dev";
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -88,6 +89,8 @@ for (const [id, title] of Object.entries(soon)) {
 app.get(["/world/iomhrathill/atlas", "/world/iomhrathill/atlas/:princedom", "/world/iomhrathill/waterways"], (req: Request, res: Response) => {
   res.redirect(302, "/world/iomhrathill/confederacy");
 });
+
+app.use(dev);
 
 const notFound = { title: "Page not found", currentPage: "", description: "Page not found." };
 
