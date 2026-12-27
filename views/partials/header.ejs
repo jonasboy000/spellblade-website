@@ -9,10 +9,21 @@
     <% if (typeof extraCss !== 'undefined') { %>
       <link rel="stylesheet" href="/css/<%= extraCss %>" />
     <% } %>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=EB+Garamond&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/vendor/cinzel/400.css" />
+    <link rel="stylesheet" href="/vendor/cinzel/700.css" />
+    <link rel="stylesheet" href="/vendor/eb-garamond/400.css" />
     <% if (typeof extraHead !== 'undefined') { %>
       <%- extraHead %>
     <% } %>
+    <meta name="description" content="<%= description %>" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Spellblade - <%= title %>" />
+    <meta property="og:description" content="<%= description %>" />
+    <meta property="og:image" content="https://spellblade-rpg.com/images/share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0a0800" />
+    <link rel="icon" type="image/png" href="/images/favicon.png" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
     <title>Spellblade - <%= title %></title>
   </head>
   <body>
@@ -22,24 +33,15 @@
         <ul>
           <li><a href="/" class="<%= currentPage === 'home' ? 'active' : '' %>">Home</a></li>
           <li class="dropdown">
-            <button class="<%= currentPage === 'world' ? 'active' : '' %>">
+            <button type="button" aria-expanded="false" aria-controls="worlds-menu" class="<%= currentPage === 'world' ? 'active' : '' %>">
               The Worlds of Spellblade
             </button>
-            <ul class="dropdown-menu">
-              <li><a href="/world/western-provinces">The Western Provinces</a></li>
+            <ul class="dropdown-menu" id="worlds-menu">
               <li><a href="/world/iomhrathill">Iomhrathill</a></li>
             </ul>
           </li>
         </ul>
       </nav>
     </header>
-    <script>
-  document.querySelector(".dropdown > button").addEventListener("click", function (e) {
-    e.stopPropagation();
-    this.closest(".dropdown").classList.toggle("open");
-  });
-  document.addEventListener("click", function () {
-    document.querySelectorAll(".dropdown").forEach(d => d.classList.remove("open"));
-  });
-</script>
+    <script src="/js/nav.js"></script>
     <main>

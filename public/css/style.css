@@ -80,12 +80,28 @@ p {
   margin-bottom: 0.8rem;
 }
 
+/* Ornamental divider: a fading gold line with a diamond, after the frame of the map. */
 hr {
+  position: relative;
   width: 100%;
   max-width: 700px;
+  height: 1px;
   border: none;
-  border-top: 1px solid var(--gold-dark);
-  margin: 1.5rem 0;
+  background: linear-gradient(to right, transparent, var(--gold-dark) 20%, var(--gold) 50%, var(--gold-dark) 80%, transparent);
+  margin: 2rem 0 0.5rem;
+  overflow: visible;
+}
+hr::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.6rem;
+  height: 0.6rem;
+  background: #000;
+  border: 1px solid var(--gold);
+  transform: translate(-50%, -50%) rotate(45deg);
+  box-shadow: 0 0 0 0.25rem #000, -1.2rem 1.2rem 0 -0.15rem var(--gold-dark), 1.2rem -1.2rem 0 -0.15rem var(--gold-dark);
 }
 
 footer {
@@ -106,6 +122,50 @@ footer {
   cursor: pointer;
   text-decoration: none;
   margin-top: 0.8rem;
+}
+
+.btn:focus-visible,
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 2px;
+}
+
+.hero {
+  text-align: center;
+}
+.hero h1 {
+  border-bottom: none;
+}
+
+.btn-main {
+  font-size: 1.15rem;
+  padding: 0.8rem 1.8rem;
+  border-color: var(--gold);
+}
+
+.cards {
+  max-width: 100%;
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  gap: 1.2rem;
+}
+.card {
+  border: 1px solid var(--gold-dark);
+  border-radius: 6px;
+  padding: 1rem 1.2rem 1.2rem;
+  margin-top: 0.4rem;
+  background: linear-gradient(to bottom, #0a0800, #000);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+}
+.card .btn {
+  text-align: center;
 }
 
 .btn:hover {
