@@ -59,9 +59,6 @@ function details(p) {
     line.append(node("b", label + " "), value);
     div.append(line);
   }
-  const more = node("a", "Read more in the atlas");
-  more.href = "/world/iomhrathill/atlas/" + p.princedom.toLowerCase() + "#" + p.id;
-  div.append(more);
   return div;
 }
 

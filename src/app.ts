@@ -1,13 +1,9 @@
 import express, { NextFunction, Request, Response } from "express";
 import path from "path";
-import fs from "fs";
 
 const app = express();
 const PORT = process.env.PORT || 3001;
 const root = path.join(__dirname, "..");
-
-// The settlement atlas and the waterways, taken from the world documents.
-const atlas = JSON.parse(fs.readFileSync(path.join(root, "src/data/atlas.json"), "utf8"));
 
 app.disable("x-powered-by");
 app.set("view engine", "ejs");
@@ -57,43 +53,40 @@ app.get("/world/iomhrathill", (req: Request, res: Response) => {
   res.render("iomhrathill", {
     title: "Iomhrathill",
     currentPage: "world",
-    description: "Iomhrathill, a world of Spellblade, with a zoomable map of the Norik Confederacy.",
+    description: "Iomhrathill, a world of Spellblade, and its regions.",
+    extraCss: "world.css",
+  });
+});
+
+app.get("/world/iomhrathill/confederacy", (req: Request, res: Response) => {
+  res.render("confederacy", {
+    title: "The Norik Confederacy",
+    currentPage: "world",
+    description: "The Norik Confederacy, with a zoomable map of its settlements.",
     extraCss: "world.css",
     extraHead: `<link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />`,
   });
 });
 
-const atlasPage = { currentPage: "world", extraCss: "atlas.css", extraHead: "" };
-
-app.get("/world/iomhrathill/atlas", (req: Request, res: Response) => {
-  res.render("atlas", {
-    ...atlasPage,
-    title: "Atlas of the Norik Confederacy",
-    description: "The five princedoms and 315 settlements of the Norik Confederacy.",
-    princedoms: atlas.princedoms,
+// Regions that are not written yet.
+const soon: Record<string, string> = {
+  "southern-states": "The Southern States",
+  "eastern-fianwyldtir": "Eastern Fianwyldtir",
+};
+for (const [id, title] of Object.entries(soon)) {
+  app.get("/world/iomhrathill/" + id, (req: Request, res: Response) => {
+    res.render("soon", {
+      title,
+      currentPage: "world",
+      description: title + ", a region of Iomhrathill. Coming soon.",
+      extraCss: "world.css",
+    });
   });
-});
+}
 
-app.get("/world/iomhrathill/atlas/:princedom", (req: Request, res: Response, next: NextFunction) => {
-  const princedom = atlas.princedoms.find((p: { id: string }) => p.id === req.params.princedom);
-  if (!princedom) return next();
-  res.render("princedom", {
-    ...atlasPage,
-    title: princedom.name,
-    description: `The settlements of ${princedom.name}, a princedom of the Norik Confederacy.`,
-    princedom,
-    princedoms: atlas.princedoms,
-  });
-});
-
-app.get("/world/iomhrathill/waterways", (req: Request, res: Response) => {
-  res.render("waterways", {
-    ...atlasPage,
-    title: "Waterways",
-    description: "The rivers, lakes and sea lanes of the Norik Confederacy.",
-    systems: atlas.waterways,
-    coast: atlas.coast,
-  });
+// The atlas and the waterways are away for now; their links lead to the Confederacy.
+app.get(["/world/iomhrathill/atlas", "/world/iomhrathill/atlas/:princedom", "/world/iomhrathill/waterways"], (req: Request, res: Response) => {
+  res.redirect(302, "/world/iomhrathill/confederacy");
 });
 
 const notFound = { title: "Page not found", currentPage: "", description: "Page not found." };

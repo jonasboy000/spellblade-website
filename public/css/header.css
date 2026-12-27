@@ -150,6 +150,31 @@ li.dropdown.open ul.dropdown-menu {
   display: block;
 }
 
+/* The regions of a world, under its name: shown on hover or keyboard focus; on a touch screen always. */
+ul.regions-menu {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+li.world:hover ul.regions-menu,
+li.world:focus-within ul.regions-menu {
+  display: block;
+}
+@media (hover: none) {
+  ul.regions-menu {
+    display: block;
+  }
+}
+ul.dropdown-menu li.world {
+  display: block;
+}
+ul.dropdown-menu ul.regions-menu li a {
+  padding-left: 2rem;
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
 @media (max-width: 900px) {
   header {
     padding: 0.8rem 2rem;

@@ -1,0 +1,71 @@
+<%- include('partials/header') %>
+
+<section>
+  <p class="up"><a href="/world/iomhrathill">Iomhrathill</a></p>
+  <h1>The Norik Confederacy</h1>
+  <p>
+    Five princedoms, about 6.3 million people and one elected crown. Formed out of warring states
+    some sixty years ago, the Confederacy is now the strongest power on the continent. The five
+    Elector-Princes choose one of their own to wear the crown.
+  </p>
+  <p>
+    One law and one coinage bind the realm. Four princedoms follow the Eialian faith, known as the
+    Family; Hjargard keeps the Old Faith. Abroad, the Confederacy has taken most of Hyllmar and is
+    pushing into the Sapphire Isles with a young, modern navy. Gunpowder is new, and cannons are
+    still rare.
+  </p>
+</section>
+
+<section id="map-section">
+  <form id="find" role="search">
+    <label for="find-name">Find a settlement</label>
+    <input id="find-name" type="search" list="place-names" autocomplete="off">
+    <datalist id="place-names"></datalist>
+    <button type="submit">Show</button>
+  </form>
+  <div id="map-box">
+    <div id="map" data-image="/images/norik-confederacy.webp" role="application"
+         aria-label="Zoomable map of the Norik Confederacy"></div>
+    <button id="fs-btn" type="button" aria-label="Full screen" title="Full screen">⛶</button>
+  </div>
+  <div id="info" aria-live="polite" hidden></div>
+  <p class="hint">Zoom in to see more names. Click a settlement for its details.</p>
+</section>
+
+<section class="princedoms">
+    <article>
+      <h3>Westermark</h3>
+      <p class="seat">Seat: Burghstadt</p>
+      <p>The shield in the west. A fertile river basin, ringed by mines, moor and forest, with two great fortresses on hostile borders. Its people are dour, orderly and stubborn.</p>
+    <button type="button" class="show-on-map" data-capital="Burghstadt">Show Burghstadt on the map</button>
+  </article>
+    <article>
+      <h3>Hjargard</h3>
+      <p class="seat">Seat: Skarnvik</p>
+      <p>A cold mountain bowl, poor and proud. It keeps the Old Faith of nine gods, hunts its dark forests and sends elite infantry and mercenaries south.</p>
+    <button type="button" class="show-on-map" data-capital="Skarnvik">Show Skarnvik on the map</button>
+  </article>
+    <article>
+      <h3>Midralan</h3>
+      <p class="seat">Seat: Mira</p>
+      <p>The crossroads of the Confederacy and the home of its faith. Pilgrims, trade and early workshops, and a fierce rivalry between Mira and Brannbourgh.</p>
+    <button type="button" class="show-on-map" data-capital="Mira">Show Mira on the map</button>
+  </article>
+    <article>
+      <h3>Marova</h3>
+      <p class="seat">Seat: Falkstadt</p>
+      <p>The richest heartland: wheat lakelands, silver and iron from the Vargian Mountains, great forests and the seafaring Seela Islanders.</p>
+    <button type="button" class="show-on-map" data-capital="Falkstadt">Show Falkstadt on the map</button>
+  </article>
+    <article>
+      <h3>Marcheval</h3>
+      <p class="seat">Seat: Olporth</p>
+      <p>The most populous princedom, on the warm south-eastern coast. Wine, grain, whisky from the islands and the eastern sea.</p>
+    <button type="button" class="show-on-map" data-capital="Olporth">Show Olporth on the map</button>
+  </article>
+</section>
+
+<script src="/vendor/leaflet/leaflet.js"></script>
+<script src="/js/map.js"></script>
+
+<%- include('partials/footer') %>
