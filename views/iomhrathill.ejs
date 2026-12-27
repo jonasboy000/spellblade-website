@@ -35,13 +35,27 @@
 
 <hr />
 
+<section class="world-links">
+  <p>
+    <a href="/world/iomhrathill/atlas">Atlas of settlements</a>
+    <a href="/world/iomhrathill/waterways">Rivers and waterways</a>
+  </p>
+</section>
+
 <section id="map-section">
+  <form id="find" role="search">
+    <label for="find-name">Find a settlement</label>
+    <input id="find-name" type="search" list="place-names" autocomplete="off">
+    <datalist id="place-names"></datalist>
+    <button type="submit">Show</button>
+  </form>
   <div id="map-box">
     <div id="map" data-image="/images/norik-confederacy.webp" role="application"
          aria-label="Zoomable map of the Norik Confederacy"></div>
     <button id="fs-btn" type="button" aria-label="Full screen" title="Full screen">⛶</button>
   </div>
-  <p class="hint">Zoom with the buttons, the scroll wheel or two fingers, and drag to move.</p>
+  <div id="info" aria-live="polite" hidden></div>
+  <p class="hint">Zoom in to see more names. Click a settlement for its details.</p>
 </section>
 
 <section class="princedoms">

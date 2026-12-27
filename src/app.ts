@@ -1,9 +1,13 @@
 import express, { NextFunction, Request, Response } from "express";
 import path from "path";
+import fs from "fs";
 
 const app = express();
 const PORT = process.env.PORT || 3001;
 const root = path.join(__dirname, "..");
+
+// The settlement atlas and the waterways, taken from the world documents.
+const atlas = JSON.parse(fs.readFileSync(path.join(root, "src/data/atlas.json"), "utf8"));
 
 app.disable("x-powered-by");
 app.set("view engine", "ejs");
@@ -56,6 +60,39 @@ app.get("/world/iomhrathill", (req: Request, res: Response) => {
     description: "Iomhrathill, a world of Spellblade, with a zoomable map of the Norik Confederacy.",
     extraCss: "world.css",
     extraHead: `<link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />`,
+  });
+});
+
+const atlasPage = { currentPage: "world", extraCss: "atlas.css", extraHead: "" };
+
+app.get("/world/iomhrathill/atlas", (req: Request, res: Response) => {
+  res.render("atlas", {
+    ...atlasPage,
+    title: "Atlas of the Norik Confederacy",
+    description: "The five princedoms and 315 settlements of the Norik Confederacy.",
+    princedoms: atlas.princedoms,
+  });
+});
+
+app.get("/world/iomhrathill/atlas/:princedom", (req: Request, res: Response, next: NextFunction) => {
+  const princedom = atlas.princedoms.find((p: { id: string }) => p.id === req.params.princedom);
+  if (!princedom) return next();
+  res.render("princedom", {
+    ...atlasPage,
+    title: princedom.name,
+    description: `The settlements of ${princedom.name}, a princedom of the Norik Confederacy.`,
+    princedom,
+    princedoms: atlas.princedoms,
+  });
+});
+
+app.get("/world/iomhrathill/waterways", (req: Request, res: Response) => {
+  res.render("waterways", {
+    ...atlasPage,
+    title: "Waterways",
+    description: "The rivers, lakes and sea lanes of the Norik Confederacy.",
+    systems: atlas.waterways,
+    coast: atlas.coast,
   });
 });
 
