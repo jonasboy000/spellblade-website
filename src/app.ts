@@ -23,6 +23,12 @@ app.use((req: Request, res: Response, next: NextFunction) => {
   next();
 });
 
+// One address: the short one forwards to www.
+app.use((req: Request, res: Response, next: NextFunction) => {
+  if (req.hostname !== "spellblade-rpg.com") return next();
+  res.redirect(301, "https://www.spellblade-rpg.com" + req.originalUrl);
+});
+
 app.use(express.static(path.join(root, "public")));
 
 // The map library and the fonts are served from the site itself, not from a CDN.
