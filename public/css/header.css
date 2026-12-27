@@ -175,6 +175,40 @@ ul.dropdown-menu ul.regions-menu li a {
   white-space: nowrap;
 }
 
+/* With a mouse and room for it, the regions pop up to the right of the world's name. */
+@media (hover: hover) and (min-width: 1000px) {
+  ul.dropdown-menu {
+    right: 6rem;
+  }
+  li.dropdown ul.dropdown-menu li.world {
+    position: relative;
+  }
+  ul.regions-menu {
+    position: absolute;
+    left: 100%;
+    top: -0.4rem;
+    padding: 0.4rem 0;
+    background: rgba(10, 8, 0, 0.92);
+    border: 1px solid var(--gold-dark);
+    border-radius: 4px;
+  }
+  ul.dropdown-menu ul.regions-menu li a {
+    padding-left: 1rem;
+  }
+  ul.dropdown-menu li.world > a {
+    display: flex;
+    justify-content: space-between;
+  }
+  ul.dropdown-menu li.world > a::after {
+    content: "›";
+    position: static;
+    width: auto;
+    height: auto;
+    background: none;
+    transform: none;
+  }
+}
+
 @media (max-width: 900px) {
   header {
     padding: 0.8rem 2rem;
