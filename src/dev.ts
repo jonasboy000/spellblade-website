@@ -6,7 +6,7 @@ import fs from "fs";
 import path from "path";
 
 const FILE = path.join(__dirname, "..", "locked", "dev.enc");
-const NAME = "Spellblade-1.5-dev.apk";
+const NAME = "Spellblade-1.6-test2-dev.apk";
 const HEAD = 16 + 12 + 32;
 const TAG = 16;
 
