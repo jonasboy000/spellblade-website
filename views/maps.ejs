@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+
+<section>
+  <h1>Maps</h1>
+  <p>Ready-made battle maps for the Spellblade app, for the Game Master. Walls, doors and light are already in them.</p>
+  <p>Download a map on your phone or tablet. Then open the app: Prepare, Map editor, "Open a map file". You need app 1.6 (<a href="/#test-builds">test build</a>).</p>
+</section>
+
+<section class="cards">
+  <div class="card-grid maps">
+    <% maps.forEach((map) => { %>
+      <article class="card">
+        <img src="/maps/<%= map.picture %>" alt="<%= map.name %>, seen from above" loading="lazy" />
+        <h2><%= map.name %></h2>
+        <p><%= map.text %></p>
+        <p><%= map.width %> cm wide, <%= map.size %></p>
+        <a href="/maps/<%= map.file %>" download class="btn">Download</a>
+      </article>
+    <% }) %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

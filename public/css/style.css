@@ -206,3 +206,17 @@ button:focus-visible,
 .lock .btn {
   margin-top: 0;
 }
+
+/* The maps page: a picture on top of every card, and a single map does not fill the whole page. */
+.maps .card {
+  max-width: 28rem;
+}
+.maps img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  margin-bottom: 0.8rem;
+}
+.maps .btn {
+  margin-top: auto;
+}

@@ -1,6 +1,7 @@
 import express, { NextFunction, Request, Response } from "express";
 import path from "path";
 import { dev } from "./dev";
+import { maps } from "./maps";
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -91,6 +92,7 @@ app.get(["/world/iomhrathill/atlas", "/world/iomhrathill/atlas/:princedom", "/wo
 });
 
 app.use(dev);
+app.use(maps);
 
 const notFound = { title: "Page not found", currentPage: "", description: "Page not found." };
 
